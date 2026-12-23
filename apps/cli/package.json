@@ -1,0 +1,15 @@
+{
+  "name": "@qcl/cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "qcl": "./src/cli.ts"
+  },
+  "dependencies": {
+    "@qcl/core": "1.0.0",
+    "@qcl/tuning": "1.0.0",
+    "@qcl/pack": "1.0.0",
+    "@qcl/service": "1.0.0"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "name": "@qcl/desktop",
+  "version": "2.0.0",
+  "author": {
+    "name": "QCL contributors",
+    "email": "qcl@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "type": "module",
+  "description": "QCL desktop launcher",
+  "homepage": "https://github.com/existyay/QCL",
+  "desktopName": "qcl",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux",
+    "dist:mac": "electron-builder --mac"
+  },
+  "build": {
+    "appId": "dev.qcl.launcher",
+    "productName": "QCL",
+    "executableName": "qcl",
+    "copyright": "Copyright © 2026 QCL contributors",
+    "electronVersion": "38.8.6",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "output": "../../release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "signtoolOptions": {
+        "signingHashAlgorithms": ["sha256"]
+      },
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] },
+        { "target": "appx", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "${productName} Setup ${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName} Portable ${version}.${ext}"
+    },
+    "appx": {
+      "identityName": "QCL.Launcher",
+      "applicationId": "QCL",
+      "displayName": "QCL",
+      "publisher": "CN=QCL Self-Signed, O=QCL, C=CN",
+      "publisherDisplayName": "QCL",
+      "languages": ["zh-CN", "en-US"],
+      "minVersion": "10.0.17763.0",
+      "artifactName": "${productName}-${version}-${arch}.msix"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.games",
+      "target": [
+        { "target": "dmg", "arch": ["x64", "arm64"] },
+        { "target": "zip", "arch": ["x64", "arm64"] }
+      ]
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Game",
+      "syncDesktopName": true,
+      "synopsis": "Minecraft launcher",
+      "maintainer": "QCL contributors <qcl@users.noreply.github.com>",
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "target": ["AppImage", "tar.gz", "deb"]
+    },
+    "deb": {
+      "packageName": "qcl",
+      "artifactName": "qcl_${version}_${arch}.${ext}"
+    }
+  }
+}

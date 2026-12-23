@@ -1,0 +1,72 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            os: windows-latest
+            command: dist:win
+            artifact: windows
+          - name: Linux x64
+            os: ubuntu-latest
+            command: dist:linux
+            artifact: linux
+          - name: macOS
+            os: macos-latest
+            command: dist:mac
+            artifact: macos
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Linux packaging tools
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libarchive-tools rpm fakeroot
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm test
+
+      - run: npm run ${{ matrix.command }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qcl-${{ matrix.artifact }}
+          path: |
+            release/*.exe
+            release/*.msix
+            release/*.blockmap
+            release/*.AppImage
+            release/*.tar.gz
+            release/*.deb
+            release/*.dmg
+            release/*.zip
+          if-no-files-found: error

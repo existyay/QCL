@@ -1,0 +1,9 @@
+{
+  "name": "@qcl/market",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

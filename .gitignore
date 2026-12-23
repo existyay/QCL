@@ -1,0 +1,16 @@
+node_modules/
+dist/
+apps/desktop/dist/
+apps/desktop/build/*.pfx
+apps/desktop/build/*.cer
+apps/desktop/build/*.password
+apps/desktop/build/*.key
+release/
+*.log
+.DS_Store
+.vscode/
+*.tsbuildinfo
+.qcl-test-tmp/
+.qcl-demo/
+.pi/
+npm-install.log

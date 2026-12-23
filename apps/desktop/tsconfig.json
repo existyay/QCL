@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "vite/client", "svelte"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "shared/**/*.ts",
+    "renderer/src/**/*.ts",
+    "renderer/src/**/*.svelte",
+    "svelte.config.js",
+    "vite.config.ts"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node", "vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@qcl/core": ["packages/core/src/index.ts"],
+      "@qcl/tuning": ["packages/tuning/src/index.ts"],
+      "@qcl/pack": ["packages/pack/src/index.ts"],
+      "@qcl/market": ["packages/market/src/index.ts"],
+      "@qcl/service": ["packages/service/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/test/**/*.ts",
+    "apps/cli/src/**/*.ts",
+    "apps/desktop/src/**/*.ts",
+    "apps/desktop/renderer/src/**/*.ts",
+    "apps/desktop/renderer/src/**/*.tsx",
+    "apps/desktop/vite.config.ts",
+    "tests/**/*.ts",
+    "scripts/**/*.mjs",
+    "scripts/**/*.ts"
+  ]
+}
